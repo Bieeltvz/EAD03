@@ -1,41 +1,21 @@
-// ARQUIVO: App.js
-
-import 'react-native-gesture-handler';
 import React from 'react';
-import { NavigationContainer} from '@react-navigation/native';
-import { createNativeStackNavigator} from '@react-navigation/native-stack';
-import TelaListaLivros from './src/telas/TelaListaLivros';
-import TelaDetalheLivro from './src/telas/TelaDetalheLivro';
-import TelaCriarLivro from './src/telas/TelaCriarLivro';
+import { NavigationContainer } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
-const Pilha = createNativeStackNavigator(); // Usando Pilha para Stack
+import LoginScreen from './screens/LoginScreen';
+import CadastroScreen from './screens/CadastroScreen';
+import RedefinirSenhaScreen from './screens/RedefinirSenhaScreen';
+
+const Stack = createNativeStackNavigator();
 
 export default function App() {
   return (
     <NavigationContainer>
-      <Pilha.Navigator initialRouteName="ListaLivros">
-        <Pilha.Screen
-          name="ListaLivros"
-          component={TelaListaLivros}
-          options={{
-            title: 'Lista de Livros'
-          }}
-        />
-        <Pilha.Screen
-          name="DetalheLivro"
-          component={TelaDetalheLivro}
-          options={{
-            title: 'Detalhes e Edição'
-          }}
-        />
-        <Pilha.Screen
-          name="CriarLivro"
-          component={TelaCriarLivro}
-          options={{
-            title: 'Novo Livro'
-          }}
-        />
-      </Pilha.Navigator>
+      <Stack.Navigator initialRouteName="Login">
+        <Stack.Screen name="Login" component={LoginScreen} />
+        <Stack.Screen name="Cadastro" component={CadastroScreen} />
+        <Stack.Screen name="RedefinirSenha" component={RedefinirSenhaScreen} />
+      </Stack.Navigator>
     </NavigationContainer>
   );
 }
